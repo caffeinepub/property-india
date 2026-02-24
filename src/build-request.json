@@ -1,0 +1,160 @@
+{
+  "kind": "build_request",
+  "title": "Create property dealer website with testimonials and India-wide locations",
+  "projectName": "Property India",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a property listing system that displays properties with images, descriptions, prices, locations, property types (residential/commercial), and key specifications (bedrooms, bathrooms, square footage)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "property dealer site",
+          "mutliple sites in overall india"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Properties can be viewed in a grid or list layout",
+        "Each property card shows thumbnail image, price, location, and key specs",
+        "Property details page shows full information and image gallery"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement property search and filtering by location (city/state across India), property type, price range, and number of bedrooms",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "mutliple sites in overall india"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Search bar accepts location input (cities across India)",
+        "Filters can be applied individually or in combination",
+        "Results update dynamically based on selected filters",
+        "Display message when no properties match criteria"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a testimonials section displaying client reviews with names, ratings (1-5 stars), review text, and optional profile images",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "testimonial"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Testimonials display in a carousel or grid layout",
+        "Each testimonial shows client name, star rating, and review text",
+        "Admin can add, edit, and remove testimonials",
+        "Testimonials are sorted by date (newest first)"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create a locations/branches page showing all operational cities across India with contact information and office addresses",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "mutliple sites in overall india"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Display all cities where properties are available",
+        "Show office contact details for each location",
+        "Organize locations by state or region",
+        "Include search or filter to find specific cities"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Design a professional, modern landing page with hero section showcasing featured properties, prominent search functionality, testimonials preview, and clear call-to-action buttons",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "property dealer site"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section includes engaging headline and search bar",
+        "Featured properties section highlights top listings",
+        "Testimonials section shows 3-4 recent reviews",
+        "Navigation menu provides easy access to all sections",
+        "Contact section includes inquiry form"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Establish a cohesive visual design with an elegant, trustworthy aesthetic using warm earth tones (terracotta, sage green, cream) paired with modern typography and generous white space to convey professionalism and reliability in the real estate market",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Consistent color scheme applied across all pages",
+        "Typography hierarchy clearly distinguishes headings and body text",
+        "Layout uses balanced spacing and clean alignment",
+        "Design feels welcoming and professional"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Display generated property images and location-specific imagery as static assets in the frontend (frontend/public/assets/generated)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images load from static assets directory",
+        "Images are properly sized and optimized for web display",
+        "Fallback handling for missing images"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in the single main actor file",
+    "Do not modify immutable frontend paths (useInternetIdentity, useActor, main.tsx, ui components)",
+    "Use only React, Tailwind CSS, and React Query for frontend"
+  ],
+  "nonGoals": [
+    "Real-time property availability updates",
+    "Integration with external MLS or property listing services",
+    "Payment processing or booking system",
+    "User authentication beyond Internet Identity",
+    "Map integration or GPS location features",
+    "Email notifications or SMS alerts"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Modern luxury apartment exterior with glass facade and landscaping for hero section (hero-property.dim_1920x1080.png)",
+      "Contemporary residential villa with garden view (featured-villa.dim_800x600.png)",
+      "Urban commercial office building exterior (commercial-office.dim_800x600.png)",
+      "Cozy apartment interior living room with modern furniture (interior-apartment.dim_800x600.png)",
+      "Mumbai cityscape with skyscrapers representing metro properties (location-mumbai.dim_400x300.png)",
+      "Delhi India Gate landmark for Delhi region (location-delhi.dim_400x300.png)",
+      "Bangalore tech park representing silicon valley of India (location-bangalore.dim_400x300.png)"
+    ],
+    "edits": []
+  }
+}

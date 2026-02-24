@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Property dealer website with testimonials and multiple location support across India",
+  "architectural_notes": [
+    "Multi-location property management system",
+    "India-wide coverage with location-based search",
+    "Client testimonials display system"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Modern luxury apartment exterior with glass facade and landscaping for hero section (hero-property.dim_1920x1080.png)\n- Contemporary residential villa with garden view (featured-villa.dim_800x600.png)\n- Urban commercial office building exterior (commercial-office.dim_800x600.png)\n- Cozy apartment interior living room with modern furniture (interior-apartment.dim_800x600.png)\n- Mumbai cityscape with skyscrapers representing metro properties (location-mumbai.dim_400x300.png)\n- Delhi India Gate landmark for Delhi region (location-delhi.dim_400x300.png)\n- Bangalore tech park representing silicon valley of India (location-bangalore.dim_400x300.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-property-listing-system-that-displays-properties-with-images-descriptions-prices-locations-property-types-residential-commercial-and-key-specifications-bedrooms-bathrooms-square-footage",
+      "title": "Create a property listing system that displays properties with images, descriptions, prices, locations, property types (residential/commercial), and key specifications (bedrooms, bathrooms, square footage)",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-property-search-and-filtering-by-location-city-state-across-india-property-type-price-range-and-number-of-bedrooms",
+      "title": "Implement property search and filtering by location (city/state across India), property type, price range, and number of bedrooms",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-testimonials-section-displaying-client-reviews-with-names-ratings-1-5-stars-review-text-and-optional-profile-images",
+      "title": "Build a testimonials section displaying client reviews with names, ratings (1-5 stars), review text, and optional profile images",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-locations-branches-page-showing-all-operational-cities-across-india-with-contact-information-and-office-addresses",
+      "title": "Create a locations/branches page showing all operational cities across India with contact information and office addresses",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-professional-modern-landing-page-with-hero-section-showcasing-featured-properties-prominent-search-functionality-testimonials-preview-and-clear-call-to-action-buttons",
+      "title": "Design a professional, modern landing page with hero section showcasing featured properties, prominent search functionality, testimonials preview, and clear call-to-action buttons",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-cohesive-visual-design-with-an-elegant-trustworthy-aesthetic-using-warm-earth-tones-terracotta-sage-green-cream-paired-with-modern-typography-and-generous-white-space-to-convey-professionalism-and-reliability-in-the-real-estate-market",
+      "title": "Establish a cohesive visual design with an elegant, trustworthy aesthetic using warm earth tones (terracotta, sage green, cream) paired with modern typography and generous white space to convey professionalism and reliability in the real estate market",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-generated-property-images-and-location-specific-imagery-as-static-assets-in-the-frontend-frontend-public-assets-generated",
+      "title": "Display generated property images and location-specific imagery as static assets in the frontend (frontend/public/assets/generated)",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Property listing and search functionality",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Testimonials section",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Multiple location/sites support across India",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Property India",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

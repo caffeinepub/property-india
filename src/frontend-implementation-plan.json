@@ -1,0 +1,255 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Property India - Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create property listing system with images, descriptions, prices, locations, property types, and specifications",
+      "acceptanceCriteria": [
+        "Properties can be viewed in a grid or list layout",
+        "Each property card shows thumbnail image, price, location, and key specs",
+        "Property details page shows full information and image gallery"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PropertyCard.tsx",
+          "operation": "create",
+          "description": "Create reusable property card component displaying thumbnail image, price, location, property type, and key specifications (bedrooms, bathrooms, square footage). Use shadcn/ui Card component for consistent styling."
+        },
+        {
+          "path": "frontend/src/components/PropertyGrid.tsx",
+          "operation": "create",
+          "description": "Create property grid component that displays properties in a responsive grid layout. Support both grid and list view modes with toggle functionality."
+        },
+        {
+          "path": "frontend/src/pages/PropertyDetails.tsx",
+          "operation": "create",
+          "description": "Create property details page showing full property information including image gallery, complete description, all specifications, and contact inquiry section. Fetch property data using useActor and backend getPropertyListing method."
+        },
+        {
+          "path": "frontend/src/pages/Properties.tsx",
+          "operation": "create",
+          "description": "Create properties listing page that displays all properties using PropertyGrid component. Integrate with backend getAllProperties method using React Query for data fetching."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route configuration for /properties and /properties/:id paths to enable navigation to property listing and detail pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement property search and filtering by location, property type, price range, and bedrooms across India",
+      "acceptanceCriteria": [
+        "Search bar accepts location input (cities across India)",
+        "Filters can be applied individually or in combination",
+        "Results update dynamically based on selected filters",
+        "Display message when no properties match criteria"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/PropertySearchBar.tsx",
+          "operation": "create",
+          "description": "Create search bar component with location input field supporting Indian cities. Include auto-complete suggestions and clear functionality."
+        },
+        {
+          "path": "frontend/src/components/PropertyFilters.tsx",
+          "operation": "create",
+          "description": "Create filter panel component with dropdowns and range inputs for property type (residential/commercial), price range, and number of bedrooms. Use shadcn/ui Select and Slider components."
+        },
+        {
+          "path": "frontend/src/hooks/usePropertySearch.ts",
+          "operation": "create",
+          "description": "Create custom hook managing search and filter state, integrating with backend searchProperties method. Handle query parameters and debounced search input."
+        },
+        {
+          "path": "frontend/src/pages/Properties.tsx",
+          "operation": "modify",
+          "description": "Integrate PropertySearchBar and PropertyFilters components. Display filtered results using PropertyGrid and show 'No properties found' message when results are empty."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build testimonials section displaying client reviews with names, ratings, review text, and profile images",
+      "acceptanceCriteria": [
+        "Testimonials display in a carousel or grid layout",
+        "Each testimonial shows client name, star rating, and review text",
+        "Admin can add, edit, and remove testimonials",
+        "Testimonials are sorted by date (newest first)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TestimonialCard.tsx",
+          "operation": "create",
+          "description": "Create testimonial card component displaying client name, star rating (1-5), review text, and optional profile image. Use shadcn/ui Card component for styling."
+        },
+        {
+          "path": "frontend/src/components/TestimonialsCarousel.tsx",
+          "operation": "create",
+          "description": "Create testimonials carousel component displaying testimonials in a sliding layout. Support navigation controls and automatic rotation."
+        },
+        {
+          "path": "frontend/src/pages/Testimonials.tsx",
+          "operation": "create",
+          "description": "Create testimonials page displaying all testimonials in grid layout. Fetch testimonials using backend getTestimonials method via React Query."
+        },
+        {
+          "path": "frontend/src/pages/AdminTestimonials.tsx",
+          "operation": "create",
+          "description": "Create admin testimonials management page with forms to add, edit, and delete testimonials. Use backend addTestimonial method for submissions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route configuration for /testimonials and /admin/testimonials paths."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create locations/branches page showing operational cities across India with contact information and office addresses",
+      "acceptanceCriteria": [
+        "Display all cities where properties are available",
+        "Show office contact details for each location",
+        "Organize locations by state or region",
+        "Include search or filter to find specific cities"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LocationCard.tsx",
+          "operation": "create",
+          "description": "Create location card component displaying city name, office address, and contact information. Include location-specific imagery from generated assets."
+        },
+        {
+          "path": "frontend/src/pages/Locations.tsx",
+          "operation": "create",
+          "description": "Create locations page displaying all branches organized by state/region. Include search functionality to filter cities. Fetch branch data using backend getAllBranches method via React Query."
+        },
+        {
+          "path": "frontend/src/pages/AdminLocations.tsx",
+          "operation": "create",
+          "description": "Create admin locations management page with form to add new branches. Use backend addBranch method for submissions."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route configuration for /locations and /admin/locations paths."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Design professional landing page with hero section, featured properties, search functionality, testimonials preview, and call-to-action buttons",
+      "acceptanceCriteria": [
+        "Hero section includes engaging headline and search bar",
+        "Featured properties section highlights top listings",
+        "Testimonials section shows 3-4 recent reviews",
+        "Navigation menu provides easy access to all sections",
+        "Contact section includes inquiry form"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create hero section component with engaging headline, subheading, and integrated PropertySearchBar. Use generated hero-property.dim_1920x1080.png from frontend/public/assets/generated as background image."
+        },
+        {
+          "path": "frontend/src/components/FeaturedProperties.tsx",
+          "operation": "create",
+          "description": "Create featured properties section displaying 3-6 top listings using PropertyCard components in horizontal scrollable layout. Fetch properties using backend getAllProperties and filter featured ones."
+        },
+        {
+          "path": "frontend/src/components/TestimonialsPreview.tsx",
+          "operation": "create",
+          "description": "Create testimonials preview section displaying 3-4 recent testimonials using TestimonialCard components. Include 'View All' link to testimonials page."
+        },
+        {
+          "path": "frontend/src/components/ContactSection.tsx",
+          "operation": "create",
+          "description": "Create contact section with inquiry form including fields for name, email, phone, property interest, and message. Use shadcn/ui Form components for validation."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create navigation header component with logo, menu links (Home, Properties, Locations, Testimonials, Contact), and mobile-responsive hamburger menu. Use shadcn/ui NavigationMenu component."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create landing page composing HeroSection, FeaturedProperties, TestimonialsPreview, and ContactSection components in cohesive layout with clear call-to-action buttons throughout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update root route (/) to render Home page component and integrate Navigation component into app layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Establish cohesive visual design with elegant aesthetic using warm earth tones, modern typography, and generous white space",
+      "acceptanceCriteria": [
+        "Consistent color scheme applied across all pages",
+        "Typography hierarchy clearly distinguishes headings and body text",
+        "Layout uses balanced spacing and clean alignment",
+        "Design feels welcoming and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure custom color palette with warm earth tones (terracotta as primary, sage green as secondary, cream as background) and extend spacing scale for generous white space. Define custom font families for modern typography."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define global typography styles with clear hierarchy for headings (h1-h6) and body text. Set base font sizes, line heights, and letter spacing for professional readability. Apply consistent spacing utilities."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout wrapper component with Navigation and footer, applying consistent padding, max-width constraints, and background colors throughout the application."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with Layout component to ensure consistent design system application across all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Display generated property images and location-specific imagery as static assets in the frontend",
+      "acceptanceCriteria": [
+        "Generated images load from static assets directory",
+        "Images are properly sized and optimized for web display",
+        "Fallback handling for missing images"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Wire generated hero-property.dim_1920x1080.png from frontend/public/assets/generated as hero background image with proper loading and fallback handling."
+        },
+        {
+          "path": "frontend/src/components/PropertyCard.tsx",
+          "operation": "modify",
+          "description": "Wire generated property images (featured-villa.dim_800x600.png, commercial-office.dim_800x600.png, interior-apartment.dim_800x600.png) from frontend/public/assets/generated as property thumbnails with fallback placeholder handling."
+        },
+        {
+          "path": "frontend/src/components/LocationCard.tsx",
+          "operation": "modify",
+          "description": "Wire generated location images (location-mumbai.dim_400x300.png, location-delhi.dim_400x300.png, location-bangalore.dim_400x300.png) from frontend/public/assets/generated to respective city cards with fallback handling for missing images."
+        },
+        {
+          "path": "frontend/src/utils/imageHelpers.ts",
+          "operation": "create",
+          "description": "Create image utility functions for constructing asset paths, handling image loading errors, and providing placeholder fallbacks for missing generated images."
+        }
+      ]
+    }
+  ]
+}
